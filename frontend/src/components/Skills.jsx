@@ -1,107 +1,233 @@
+
 import FadeInSection from './FadeInSection';
-import { motion } from 'framer-motion';
-import { VscVscode } from 'react-icons/vsc';
-import { 
-  FaReact, FaNodeJs, FaJava, FaGitAlt, FaDocker, 
-  FaAws, FaHtml5, FaCss3Alt, FaFigma 
-} from 'react-icons/fa';
-import { 
-  SiSpringboot, SiPostgresql, SiMysql, SiJavascript, 
-  SiTypescript, SiTailwindcss, SiPostman 
-} from 'react-icons/si';
 
-const Skills = () => {
-  const customIcons = {
-    'React': <FaReact />,
-    'Node.js': <FaNodeJs />,
-    'HTML/CSS': <FaHtml5 />,
-    'JavaScript': <SiJavascript />,
-    'TypeScript': <SiTypescript />,
-    'Tailwind CSS': <SiTailwindcss />,
-    'Java': <FaJava />,
-    'Spring Boot': <SiSpringboot />,
-    'PostgreSQL': <SiPostgresql />,
-    'MySQL': <SiMysql />,
-    'Git': <FaGitAlt />,
-    'Docker': <FaDocker />,
-    'AWS': <FaAws />,
-    'Postman': <SiPostman />,
-    'VS Code': <VscVscode />,
-    'Figma': <FaFigma />
-  };
+const groups = {
+  software: {
+    title: 'Software Engineering',
+    subtitle: 'Building software and understanding systems.',
+    categories: [
+      {
+        name: 'Web Development',
+        skills: [
+          ['HTML', 'Working Knowledge'],
+          ['CSS', 'Working Knowledge'],
+          ['JavaScript', 'Working Knowledge'],
+          ['React', 'Currently Learning'],
+        ],
+      },
+      {
+        name: 'Programming',
+        skills: [
+          ['C', 'Working Knowledge'],
+          ['C++', 'Working Knowledge'],
+          ['Java', 'Currently Learning'],
+          ['Python', 'Working Knowledge'],
+        ],
+      },
+      {
+        name: 'Backend & Data',
+        skills: [
+          ['REST APIs', 'Working Knowledge'],
+          ['SQL', 'Working Knowledge'],
+          ['SQLite', 'Working Knowledge'],
+          ['Spring Boot', 'Currently Learning'],
+        ],
+      },
+      {
+        name: 'Development Tools',
+        skills: [
+          ['Git', 'Practical Experience'],
+          ['GitHub', 'Practical Experience'],
+          ['VS Code', 'Practical Experience'],
+          ['Docker', 'Working Knowledge'],
+          ['Postman', 'Working Knowledge'],
+        ],
+      },
+    ],
+  },
 
-  const skillCategories = [
-    {
-      title: 'Frontend Development',
-      skills: [
-        { name: 'React', progress: '90%' },
-        { name: 'JavaScript', progress: '85%' },
-        { name: 'TypeScript', progress: '75%' },
-        { name: 'HTML/CSS', progress: '95%' },
-        { name: 'Tailwind CSS', progress: '85%' }
-      ]
-    },
-    {
-      title: 'Backend Development',
-      skills: [
-        { name: 'Java', progress: '85%' },
-        { name: 'Spring Boot', progress: '80%' },
-        { name: 'Node.js', progress: '70%' },
-        { name: 'PostgreSQL', progress: '75%' },
-        { name: 'MySQL', progress: '80%' }
-      ]
-    },
-    {
-      title: 'Tools & DevOps',
-      skills: [
-        { name: 'Git', progress: '90%' },
-        { name: 'Docker', progress: '65%' },
-        { name: 'AWS', progress: '60%' },
-        { name: 'Postman', progress: '85%' },
-        { name: 'VS Code', progress: '95%' }
-      ]
-    }
-  ];
+  ai: {
+    title: 'AI & Data',
+    subtitle: 'Exploring intelligent applications and automation.',
+    categories: [
+      {
+        name: 'AI Systems',
+        skills: [
+          ['LLMs', 'Working Knowledge'],
+          ['RAG Concepts', 'Currently Learning'],
+          ['AI Agents', 'Currently Learning'],
+        ],
+      },
+      {
+        name: 'Data & Scripting',
+        skills: [
+          ['Python', 'Working Knowledge'],
+          ['NumPy', 'Currently Learning'],
+          ['Pandas', 'Currently Learning'],
+        ],
+      },
+      {
+        name: 'AI Evaluation',
+        skills: [
+          ['Instruction Following', 'Working Knowledge'],
+          ['Consistency & Relevance', 'Working Knowledge'],
+          ['Output Usability', 'Working Knowledge'],
+        ],
+      },
+      {
+        name: 'Automation',
+        skills: [
+          ['n8n', 'Working Knowledge'],
+          ['Workflow Design', 'Working Knowledge'],
+          ['Tool Integration', 'Currently Learning'],
+        ],
+      },
+    ],
+  },
+
+  operations: {
+    title: 'Digital Operations',
+    subtitle: 'Organising workflows and managing digital activity.',
+    categories: [
+      {
+        name: 'Content Workflows',
+        skills: [
+          ['Planning', 'Practical Experience'],
+          ['Organisation', 'Practical Experience'],
+          ['Publishing', 'Practical Experience'],
+        ],
+      },
+      {
+        name: 'Community',
+        skills: [
+          ['Audience Interaction', 'Practical Experience'],
+          ['Comment Management', 'Working Knowledge'],
+          ['Discord', 'Working Knowledge'],
+        ],
+      },
+      {
+        name: 'Quality & Research',
+        skills: [
+          ['Research', 'Working Knowledge'],
+          ['Detail Checking', 'Working Knowledge'],
+          ['Documentation', 'Working Knowledge'],
+        ],
+      },
+      {
+        name: 'Communication',
+        skills: [
+          ['Bengali', 'Practical Experience'],
+          ['Hindi', 'Practical Experience'],
+          ['English', 'Practical Experience'],
+        ],
+      },
+    ],
+  },
+
+  creative: {
+    title: 'Creative Work',
+    subtitle: 'Combining technology with visual communication.',
+    categories: [
+      {
+        name: 'Video',
+        skills: [
+          ['DaVinci Resolve', 'Working Knowledge'],
+          ['CapCut', 'Practical Experience'],
+        ],
+      },
+      {
+        name: '3D & Motion',
+        skills: [
+          ['Blender', 'Currently Learning'],
+          ['Fusion', 'Currently Learning'],
+        ],
+      },
+      {
+        name: 'Design',
+        skills: [
+          ['Affinity', 'Working Knowledge'],
+          ['Figma', 'Working Knowledge'],
+          ['Canva', 'Practical Experience'],
+        ],
+      },
+      {
+        name: 'Publishing',
+        skills: [
+          ['YouTube Content Workflow', 'Practical Experience'],
+        ],
+      },
+    ],
+  },
+};
+
+const levels = [
+  'Practical Experience',
+  'Working Knowledge',
+  'Currently Learning',
+];
+
+export default function Skills({ profile = 'all' }) {
+  const selected =
+    profile === 'all'
+      ? Object.entries(groups)
+      : [[profile, groups[profile]]].filter(([, group]) => group);
 
   return (
-    <section id="skills" className="min-h-screen py-32 flex flex-col justify-center relative container mx-auto px-6 max-w-6xl">
+    <section id="skills" className="skills-section">
       <FadeInSection>
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 tracking-tight drop-shadow-md">Technical Skills</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          {skillCategories.map((category, idx) => (
-            <div key={idx} className="glass-card p-8 group">
-              <h3 className="text-xl font-bold mb-8 text-accentBlue group-hover:text-accentPurple transition-colors duration-300">
-                {category.title}
-              </h3>
-              <div className="space-y-6">
-                {category.skills.map(skill => (
-                  <div key={skill.name} className="p-3 rounded-lg hover:bg-white/5 transition-colors duration-300 group/item">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl text-textMuted group-hover/item:text-textLight group-hover/item:scale-110 transition-all duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,0)] group-hover/item:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
-                          {customIcons[skill.name] || <span className="w-6 h-6 bg-accentPurple rounded-full"></span>}
-                        </span>
-                        <span className="text-base font-medium text-textLight">{skill.name}</span>
-                      </div>
-                    </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                      <motion.div 
-                        initial={{ width: 0 }}
-                        whileInView={{ width: skill.progress }}
-                        viewport={{ once: true, margin: "-50px" }}
-                        transition={{ duration: 1.5, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-                        className="h-full bg-gradient-to-r from-accentBlue to-accentPurple rounded-full group-hover/item:drop-shadow-[0_0_10px_rgba(59,130,246,0.4)] transition-all"
-                      ></motion.div>
+        <div className="skills-heading">
+          <p>02 / CAPABILITIES</p>
+          <h2>Skills & Expertise.</h2>
+          <span>
+            A growing collection of tools, technologies and practical abilities.
+          </span>
+        </div>
+
+        <div className="skills-grid">
+          {selected.map(([key, group], index) => (
+            <article className="skills-card" key={key}>
+              <div className="skills-card-header">
+                <span>0{index + 1} / {key.toUpperCase()}</span>
+                <h3>{group.title}</h3>
+                <p>{group.subtitle}</p>
+              </div>
+
+              <div className="skills-categories">
+                {group.categories.map((category) => (
+                  <div className="skills-category" key={category.name}>
+                    <h4>{category.name}</h4>
+
+                    <div className="skills-list">
+                      {category.skills.map(([name, level]) => (
+                        <div className="skill-item" key={name}>
+                          <span>{name}</span>
+                          <span
+                            className={`skill-level ${
+                              level === 'Practical Experience'
+                                ? 'level-practical'
+                                : level === 'Working Knowledge'
+                                  ? 'level-working'
+                                  : 'level-learning'
+                            }`}
+                          >
+                            {level}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="skills-legend">
+          {levels.map((level) => (
+            <span key={level}>{level}</span>
           ))}
         </div>
       </FadeInSection>
     </section>
   );
-};
-
-export default Skills;
+}

@@ -1,67 +1,94 @@
+
 import { useState, useEffect } from 'react';
+import {
+  TopNav,
+  TopNavItem,
+  TopNavHeading,
+} from '@astryxdesign/core/TopNav';
 
-const Nav = () => {
+const navigationItems = [
+  { label: 'About', id: 'about' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Credentials', id: 'credentials' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Contact', id: 'contact' },
+];
+
+const Nav = ({ profile = 'all' }) => {
   const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
-      let current = '';
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            current = section;
-            break;
-          }
-        }
+useEffect(() => {
+  const handleScroll = () => {
+    const activationPoint = window.innerHeight * 0.3;
+    let current = 'home';
+
+    const sections = navigationItems
+      .map(({ id }) => document.getElementById(id))
+      .filter(Boolean);
+
+    const activeElement = sections.find((element) => {
+      const rect = element.getBoundingClientRect();
+
+      return (
+        rect.top <= activationPoint &&
+        rect.bottom > activationPoint
+      );
+    });
+
+    if (activeElement) {
+      current = activeElement.id;
+    } else {
+      const previousSections = sections.filter(
+        (element) =>
+          element.getBoundingClientRect().top <= activationPoint
+      );
+
+      if (previousSections.length > 0) {
+        current = previousSections[previousSections.length - 1].id;
       }
-      
-      if (current) setActiveSection(current);
-    };
+    }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setActiveSection(current);
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleScroll);
+
+  handleScroll();
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener('resize', handleScroll);
+  };
+}, []);
+
 
   return (
-    <nav className={`fixed top-0 w-full py-6 z-[100] transition-all duration-300 border-b ${
-      scrolled 
-        ? 'bg-[#0a0a0f]/90 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-white/5 py-4' 
-        : 'bg-[#0a0a0f]/50 backdrop-blur-sm border-transparent'
-    }`}>
-      <div className="container mx-auto px-8 flex justify-between items-center max-w-6xl">
-        <h2 className="font-bold tracking-tight text-2xl">
-          <span className="text-gradient">{"<Portfolio />"}</span>
-        </h2>
-        <ul className="hidden md:flex gap-8 list-none">
-          {['About', 'Skills', 'Projects', 'Experience', 'Contact'].map((item) => {
-            const id = item.toLowerCase();
-            const isActive = activeSection === id;
-            return (
-              <li key={id}>
-                <a 
-                  href={`#${id}`} 
-                  className={`relative font-medium transition-colors duration-300 pb-1 group ${
-                    isActive ? 'text-accentPurple text-shadow-glow' : 'text-textLight hover:text-accentPurple'
-                  }`}
-                >
-                  {item}
-                  <span className={`absolute bottom-[-4px] left-0 h-[2px] bg-accentPurple rounded-full transition-all duration-300 ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}></span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </nav>
+    <div className="portfolio-nav-theme" data-profile={profile}>
+      <TopNav
+        heading={
+          <TopNavHeading
+            heading="Avinandan Maity"
+            headingHref="#home"
+          />
+        }
+        startContent={
+          <>
+            {navigationItems.map(({ label, id }) => (
+              <TopNavItem
+                key={id}
+                label={label}
+                href={`#${id}`}
+                isSelected={activeSection === id}
+              />
+            ))}
+          </>
+        }
+        label="Portfolio navigation"
+      />
+    </div>
   );
 };
 
