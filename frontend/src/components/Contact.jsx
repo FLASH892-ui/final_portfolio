@@ -1,96 +1,268 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import FadeInSection from './FadeInSection';
 
+const initialForm = {
+  name: '',
+  email: '',
+  message: '',
+};
+
+const socialLinks = [
+  {
+    label: 'GitHub',
+    description: 'Explore my code and development work.',
+    url: 'https://github.com/FLASH892-ui',
+    icon: 'github',
+  },
+  {
+    label: 'LinkedIn',
+    description: 'Connect with me professionally.',
+    url: 'https://www.linkedin.com/in/avinandan-maity-6a4b13307/',
+    icon: 'linkedin',
+  },
+];
+
+function SocialIcon({ type }) {
+  if (type === 'github') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('');
+  const [formData, setFormData] = useState(initialForm);
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState(null);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
+
+    if (status) setStatus(null);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('Sending...');
+
+    if (isSending) return;
+
+    const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
+
+    if (!apiUrl) {
+      setStatus({
+        type: 'error',
+        message: 'Contact service is not configured. Please try emailing me directly.',
+      });
+      return;
+    }
+
+    setIsSending(true);
+    setStatus({
+      type: 'loading',
+      message: 'Sending your message...',
+    });
+
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080';
       const response = await fetch(`${apiUrl}/api/contact`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify(formData),
       });
-      if (response.ok) {
-        setStatus('Message sent successfully!');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setStatus('Failed to send message.');
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
       }
+
+      setFormData(initialForm);
+      setStatus({
+        type: 'success',
+        message: 'Your message has been sent successfully. Thank you for reaching out!',
+      });
     } catch (error) {
-      console.error('Error submitting form:', error);
-      setStatus('Error connecting to server.');
+      console.error('Contact form submission failed:', error);
+
+      setStatus({
+        type: 'error',
+        message: 'Unable to send your message right now. Please try again or contact me by email.',
+      });
+    } finally {
+      setIsSending(false);
     }
   };
 
   return (
-    <section id="contact" className="min-h-screen py-32 flex flex-col justify-center relative container mx-auto px-6 max-w-6xl">
+    <section id="contact" className="contact-section">
       <FadeInSection>
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 tracking-tight drop-shadow-md">Get In Touch</h2>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 max-w-5xl mx-auto">
+        <div className="contact-heading">
+          <p className="contact-eyebrow">07 / GET IN TOUCH</p>
+          <h2>
+            Have something
+            <br />
+            <span>in mind?</span>
+          </h2>
+          <p className="contact-intro">
+            Good ideas begin with conversations. Whether it's an opportunity,
+            a collaboration or simply a question, my inbox is open.
+          </p>
+        </div>
 
-          <div className="md:col-span-2 glass-card p-8 flex flex-col justify-between">
+        <div className="contact-layout">
+          <aside className="contact-info">
             <div>
-              <h3 className="text-2xl font-bold text-textLight mb-4">Let's Connect</h3>
-              <p className="text-textMuted mb-8 leading-relaxed">
-                I'm currently open for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+              <p className="contact-panel-label">LET'S CONNECT</p>
+              <h3>Start a conversation.</h3>
+              <p className="contact-panel-description">
+                I'm open to meaningful opportunities, interesting projects
+                and conversations around technology and creativity.
               </p>
 
-              <div className="space-y-4 text-textLight">
-                <p className="flex items-center gap-3">
-                  <span className="text-accentBlue text-xl">📧</span>
-                  maityavinandan079@gmail.com
-                </p>
-                <p className="flex items-center gap-3">
-                  <span className="text-accentPurple text-xl">📍</span>
-                  Remote / Global
-                </p>
+              <div className="contact-detail">
+                <span className="contact-detail-icon" aria-hidden="true">
+                  @
+                </span>
+                <div>
+                  <span className="contact-detail-label">EMAIL</span>
+                  <a href="mailto:maityavinandan079@gmail.com">
+                    maityavinandan079@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="contact-detail">
+                <span className="contact-detail-icon" aria-hidden="true">
+                  ↗
+                </span>
+                <div>
+                  <span className="contact-detail-label">AVAILABILITY</span>
+                  <p>Remote / Global</p>
+                </div>
               </div>
             </div>
 
-            <div className="mt-12 flex gap-4">
-              <a href="https://github.com/FLASH892-ui" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-textLight hover:bg-white/5 hover:text-accentPurple hover:border-accentPurple transition-all duration-300">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/avinandan-maity-6a4b13307/" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-textLight hover:bg-white/5 hover:text-accentBlue hover:border-accentBlue transition-all duration-300">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </a>
+            <div className="contact-socials">
+              <p className="contact-panel-label">FIND ME ELSEWHERE</p>
+
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  className="contact-social-link"
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="contact-social-icon">
+                    <SocialIcon type={link.icon} />
+                  </span>
+
+                  <span className="contact-social-copy">
+                    <strong>{link.label}</strong>
+                    <small>{link.description}</small>
+                  </span>
+
+                  <span className="contact-social-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))}
             </div>
-          </div>
+          </aside>
 
-          <form onSubmit={handleSubmit} className="md:col-span-3 glass-card p-8 flex flex-col gap-6">
-            <input
-              type="text"
-              placeholder="Name"
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-lg text-textLight outline-none focus:border-accentPurple focus:ring-2 focus:ring-accentPurple/50 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all duration-300 placeholder:text-textMuted"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              required
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-lg text-textLight outline-none focus:border-accentPurple focus:ring-2 focus:ring-accentPurple/50 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all duration-300 placeholder:text-textMuted"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              required
-            />
-            <textarea
-              placeholder="Message"
-              rows="5"
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-lg text-textLight outline-none focus:border-accentPurple focus:ring-2 focus:ring-accentPurple/50 focus:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all duration-300 placeholder:text-textMuted resize-y"
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              required
-            ></textarea>
-            <button type="submit" className="btn-primary mt-2">Send Message</button>
-            {status && <p className="text-center mt-4 font-medium text-accentBlue">{status}</p>}
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form-heading">
+              <p className="contact-panel-label">SEND A MESSAGE</p>
+              <h3>Let's hear from you.</h3>
+              <p>Fill in the details below and I'll get back to you.</p>
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-name">Your name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                placeholder="How should I address you?"
+                autoComplete="name"
+                value={formData.name}
+                onChange={handleChange}
+                maxLength={100}
+                required
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-email">Email address</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                value={formData.email}
+                onChange={handleChange}
+                maxLength={254}
+                required
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Your message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Tell me what you're thinking..."
+                rows={5}
+                value={formData.message}
+                onChange={handleChange}
+                maxLength={5000}
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={isSending}
+            >
+              <span>{isSending ? 'Sending...' : 'Send Message'}</span>
+              <span aria-hidden="true">{isSending ? '...' : '↗'}</span>
+            </button>
+
+            {status && (
+              <p
+                className={`contact-status contact-status-${status.type}`}
+                role="status"
+                aria-live="polite"
+              >
+                {status.message}
+              </p>
+            )}
+
+            <p className="contact-form-note">
+              Your details are used only to respond to your message.
+            </p>
           </form>
+        </div>
 
+        <div className="contact-footer-line">
+          <span>THANK YOU FOR STOPPING BY.</span>
+          <span>BUILT WITH CURIOSITY.</span>
         </div>
       </FadeInSection>
     </section>

@@ -132,3 +132,5 @@ target/
 
 # macOS system files
 .DS_Store
+.vercel
+.env*
